@@ -1,0 +1,5 @@
+using System; using System.IO; using System.Reflection.Metadata; using System.Reflection.PortableExecutable;
+var pe=new PEReader(File.OpenRead(args[0])); var md=pe.GetMetadataReader();
+foreach(var h in md.MemberReferences){var r=md.GetMemberReference(h); if(r.Parent.Kind==HandleKind.TypeDefinition){var t=md.GetTypeDefinition((TypeDefinitionHandle)r.Parent); Console.WriteLine("MEMBERREF on TypeDef: "+md.GetString(t.Name)+"::"+md.GetString(r.Name));}
+ else if(r.Parent.Kind==HandleKind.TypeReference){var t=md.GetTypeReference((TypeReferenceHandle)r.Parent); if(t.ResolutionScope.Kind==HandleKind.ModuleDefinition||t.ResolutionScope.IsNil) Console.WriteLine("MEMBERREF on local TypeRef: "+md.GetString(t.Name)+"::"+md.GetString(r.Name));}}
+foreach(var h in md.TypeReferences){var t=md.GetTypeReference(h); if(t.ResolutionScope.Kind==HandleKind.ModuleDefinition||t.ResolutionScope.IsNil||t.ResolutionScope.Kind==HandleKind.ModuleReference) Console.WriteLine("LOCAL TYPEREF "+md.GetString(t.Namespace)+"."+md.GetString(t.Name)+" scope="+t.ResolutionScope.Kind);}

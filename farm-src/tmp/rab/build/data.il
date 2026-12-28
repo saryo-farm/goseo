@@ -1,0 +1,5 @@
+.data D_000234f8 = bytearray (03 01 00 00 03 00 00 00 04 00 00 00)
+.data D_00023508 = bytearray (02 01 00 00 03 00 00 00 01 00 00 00)
+.data D_00023518 = bytearray (25 e2 e3 cf d3 0a)
+.data D_00023520 = bytearray (2c 00 22 00 0a 00)
+.data D_00023528 = bytearray (15 01 00 00 03 00 00 00 01 00 00 00)
