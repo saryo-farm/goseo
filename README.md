@@ -3,3 +3,7 @@
 국사편찬위원회 사료조사실 · 사료를 주세요 — 우리들의 동물농장
 
 열기: https://saryo-farm.github.io/goseo/
+
+## 우리들의 동물농장 (윈도우 프로그램 묶음)
+
+내려받기: https://saryo-farm.github.io/goseo/farm/

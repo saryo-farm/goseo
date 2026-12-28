@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리들의 동물농장 — 내려받기</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@1.0/nanumsquareround.min.css">
+<style>
+  :root {
+    --red: #e2685a; --red-d: #c94b40; --cream: #fff8ee; --text: #5a3a2a; --sub: #8a7468;
+    --grass: #8dc363; --line: #ecdccd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fdf3e8;
+    font-family: "NanumSquareRound", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 17px; line-height: 1.65;
+  }
+  .sky {
+    background: linear-gradient(#f8d3b8, #fdf0e2 78%);
+    text-align: center; padding: 34px 16px 0; position: relative; overflow: hidden;
+  }
+  .sun { position: absolute; right: 12%; top: 28px; width: 62px; height: 62px; border-radius: 50%;
+         background: #ffd45c; box-shadow: 0 0 0 16px rgba(255,224,138,.35), 0 0 0 34px rgba(255,224,138,.15); }
+  .ribbon {
+    display: inline-block; background: var(--red); color: #fff; font-weight: 800;
+    font-size: clamp(26px, 5vw, 38px); padding: 8px 34px; border-radius: 10px; position: relative;
+    box-shadow: 0 4px 0 var(--red-d); letter-spacing: .02em;
+  }
+  .sub { margin: 14px 0 6px; color: var(--sub); font-size: 16px; }
+  .barn { display: block; margin: 14px auto 0; width: min(250px, 60vw); height: auto; position: relative; z-index: 1; }
+  .ground { height: 46px; background: var(--grass); margin-top: -6px; }
+  main { max-width: 900px; margin: 0 auto; padding: 0 18px 40px; }
+  h2 { font-size: 22px; margin: 38px 0 12px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 7px; height: 24px; border-radius: 4px; background: var(--red); }
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: -22px; position: relative; }
+  .dl {
+    background: #fff; border-radius: 18px; padding: 22px 22px 20px; border: 2px solid var(--line);
+    box-shadow: 0 6px 18px rgba(120, 80, 50, .08); display: flex; flex-direction: column;
+  }
+  .dl.main { border-color: #f0b7ad; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 800; color: #fff; background: var(--red);
+         border-radius: 20px; padding: 2px 12px; margin-bottom: 6px; align-self: flex-start; }
+  .tag.gray { background: #b7a598; }
+  .dl h3 { margin: 2px 0 6px; font-size: 21px; }
+  .dl p { margin: 0 0 16px; color: var(--sub); font-size: 15.5px; flex: 1; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 19px;
+    border-radius: 999px; padding: 13px 18px; color: #fff; background: var(--red); box-shadow: 0 4px 0 var(--red-d);
+    transition: transform .08s, background .15s;
+  }
+  .btn:hover { background: #ee7e70; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-d); }
+  .btn.light { background: #fff; color: var(--text); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+  .btn.light:hover { background: #fff6ee; }
+  .size { display: block; font-size: 13px; font-weight: 400; opacity: .85; margin-top: 2px; }
+  .animals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .animal { background: #fff; border-radius: 16px; padding: 16px 14px 14px; text-align: center; border: 2px solid var(--line); }
+  .animal .pic { width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
+  .animal img { height: 82px; width: auto; display: block; }
+  .animal b { display: block; font-size: 16.5px; line-height: 1.35; }
+  .animal .v { font-style: normal; display: inline-block; font-size: 12.5px; color: var(--sub); background: #f6ede4; border-radius: 10px; padding: 0 8px; margin: 4px 0 6px; }
+  .animal span { display: block; font-size: 14px; color: var(--sub); line-height: 1.5; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 60px; margin-bottom: 10px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 30px; height: 30px; border-radius: 50%;
+                        background: var(--red); color: #fff; font-weight: 800; text-align: center; line-height: 30px; }
+  .note { background: #eef6ff; border: 2px solid #cfe2f5; border-radius: 14px; padding: 14px 18px; }
+  .note b { color: #2f5f8a; }
+  .kbd { display: inline-block; border: 1.5px solid #c9b8aa; border-bottom-width: 3px; border-radius: 6px; padding: 0 7px; background: #fff; font-size: 15px; white-space: nowrap; }
+  footer { text-align: center; color: var(--sub); font-size: 14px; padding: 26px 16px 34px; border-top: 2px dashed var(--line); margin-top: 40px; }
+</style>
+</head>
+<body>
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="ribbon">우리들의 동물농장</div>
+    <p class="sub">사료를 주세요! · 국사편찬위원회 사료조사실 일손 돕는 동물 프로그램 다섯 마리</p>
+    <img class="barn" src="img/barn.png" alt="빨간 헛간">
+  </div>
+  <div class="ground"></div>
+
+  <main>
+    <div class="downloads">
+      <div class="dl main">
+        <span class="tag">추천</span>
+        <h3>설치 파일로 받기</h3>
+        <p>압축을 풀고 「우리들의 동물농장 설치」를 실행하면 헛간 문이 열리면서 동물 친구들이 튀어나와요. 내 문서에 설치되고 바탕 화면에 바로가기가 생깁니다. 관리자 권한은 필요 없어요.</p>
+        <a class="btn" href="files/farm-setup-20261223.zip" download="우리들의 동물농장 설치_20261223.zip">설치 파일 내려받기<span class="size">zip · 1.1MB</span></a>
+      </div>
+      <div class="dl">
+        <span class="tag gray">설치 없이</span>
+        <h3>압축만 풀어서 쓰기</h3>
+        <p>설치하지 않고 폴더째 풀어서 프로그램을 바로 실행해요. USB에 담아 다니거나 설치가 막힌 컴퓨터에서 쓸 때 좋아요. 사용법 설명서도 함께 들어 있어요.</p>
+        <a class="btn light" href="files/farm-programs-20261223.zip" download="우리들의 동물농장_20261223.zip">프로그램 묶음 내려받기<span class="size">zip · 0.7MB</span></a>
+      </div>
+    </div>
+
+    <h2>농장 친구들</h2>
+    <div class="animals">
+      <div class="animal"><div class="pic" style="background:#f6dfe2"><img src="img/rabbit.png" alt="토끼"></div><b>용량 맞춤 변환</b><i class="v">토끼 · v1.9.3</i>
+        <span>전자사료관에 올릴 사진·PDF를 정한 용량 아래로 줄여요</span></div>
+      <div class="animal"><div class="pic" style="background:#dcefdf"><img src="img/dog.png" alt="강아지"></div><b>사료 파일 정리</b><i class="v">강아지 · v1.3.1</i>
+        <span>사료 이미지 파일 이름을 바꾸고 번호별 폴더로 나눠 담아요</span></div>
+      <div class="animal"><div class="pic" style="background:#e7e0f6"><img src="img/cat.png" alt="고양이"></div><b>사진 뷰어 &amp; 보정</b><i class="v">고양이 · v1.5.2</i>
+        <span>사진을 크게 넘겨 보고, 원근 펴기·쪽 나누기·밝기 보정을 해요</span></div>
+      <div class="animal"><div class="pic" style="background:#f8ecc8"><img src="img/sheep.png" alt="양"></div><b>PDF JPG 변환</b><i class="v">양 · v2.1</i>
+        <span>스캔 PDF를 JPG로 꺼내고, 돌리기·자르기·합치기·나누기를 해요</span></div>
+      <div class="animal"><div class="pic" style="background:#dbf1e6"><img src="img/foal.png" alt="망아지"></div><b>라벨 인쇄</b><i class="v">망아지 · v1.6</i>
+        <span>부전지·주소록 라벨을 시판 라벨지 칸에 맞춰 인쇄해요</span></div>
+    </div>
+
+    <h2>설치하는 방법</h2>
+    <ol class="steps">
+      <li>위의 <b>설치 파일 내려받기</b>를 눌러 zip 파일을 받아요.</li>
+      <li>받은 zip 파일을 마우스 오른쪽 버튼으로 누르고 <span class="kbd">모두 압축 풀기</span>를 골라요. zip 안에서 바로 실행하지 말고 꼭 먼저 풀어 주세요.</li>
+      <li>풀린 폴더에서 <b>우리들의 동물농장 설치</b>를 두 번 눌러 실행해요.</li>
+      <li>헛간 문이 열리고 동물 친구들이 다 나오면 <span class="kbd">풀어 주기!</span>를 눌러요. 끝나면 바탕 화면에 바로가기가 생겨요.</li>
+    </ol>
+
+    <h2>파란 경고 창이 뜨면</h2>
+    <div class="note">
+      인터넷에서 받은 프로그램을 처음 실행하면 윈도우가 <b>「Windows의 PC 보호」</b>라는 파란 창을 띄울 수 있어요.
+      이름이 알려지지 않은 프로그램이라 한 번 확인하는 창이에요.
+      창 안의 <span class="kbd">추가 정보</span>를 누른 다음 나타나는 <span class="kbd">실행</span> 버튼을 누르면 됩니다.
+    </div>
+
+    <h2>쓸 수 있는 컴퓨터</h2>
+    <p>윈도우 10, 윈도우 11. 따로 깔아야 할 것은 없어요. 프로그램마다 자세한 사용법은 설치한 폴더 안의 「사용법」 폴더에 들어 있어요.</p>
+  </main>
+
+  <footer>2026년 12월 23일판 · 만든이 BYC</footer>
+</body>
+</html>
