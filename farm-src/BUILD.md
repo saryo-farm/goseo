@@ -4,20 +4,20 @@
 내려받기 페이지는 `../farm/` (https://saryo-farm.github.io/goseo/farm/) 입니다.
 쓰는 사람은 이 폴더를 볼 필요가 없습니다.
 
-## 현재 판 (2026-12-29)
+## 현재 판 (2026-12-29 오전 1시)
 
 | 동물 | 프로그램 | 판 | 재료 폴더 | 만드는 방법 |
 |---|---|---|---|---|
 | 토끼 | 용량 맞춤 변환 프로그램 | 1.9.3 | `tmp/rab` | C# 화면 + 옛 엔진 IL 합치기 |
 | 강아지 | 사료 파일 정리 프로그램 | 1.3.1 | `tmp/sy` | 원본 IL에 패치 + C# 도우미 |
-| 고양이 | 사진 뷰어 & 보정 프로그램 | 1.5.2 | `tmp/ph` | C# 화면 + 옛 엔진 IL 합치기 |
+| 고양이 | 사진 뷰어 & 보정 프로그램 | 1.6 | `tmp/ph` | C# 화면 + 옛 엔진 IL 합치기 (+CatBoost) |
 | 양 | PDF JPG 변환 프로그램 | 2.2 | `tmp/sh` | 원본 2.1 IL + C# 도우미(SheepBoost) 연결 |
 | 망아지 | 라벨 인쇄 프로그램 | 1.6 | `tmp/l15` | IL(final2.il)을 직접 고침 |
 | — | 설치 첫 화면 (헛간 문) | 1.0 | `tmp/intro` | C# 단독 |
-| — | 설치 파일 | 1.0.14 | `tmp/nsis` | NSIS |
+| — | 설치 파일 | 1.0.15 | `tmp/nsis` | NSIS |
 
 지금 내보낸 exe 들은 `tmp/cmp/da24974f/우리들의 동물농장/` 에 있습니다 (사용법 txt 포함).
-사진 뷰어 exe 의 파일 버전 정보는 1.5.0.0 으로 남아 있지만 화면에는 1.5.2 로 나옵니다.
+사진 뷰어 1.6 부터는 파일 버전 정보도 1.6.0.0 으로 맞춤.
 
 ## 처음 준비
 
@@ -89,6 +89,10 @@ Wine 은 이 환경에서 망가져 있어 설치 파일 실행 시험은 못 �
   저장 위치 두 RadioButton 은 서로 다른 줄에 있어 CheckedChanged 에서 서로 끄도록 직접 처리(1.9.3).
 - **강아지**: `Planner::Folderize` 의 규칙 0=자동, 1=목록, 2=그대로, 3=앞에서 N글자(PrefixRule). 화면 줄 추가·자릿수/마디 줄 이동은 `PrefixRule.Attach`.
   설정 `%APPDATA%\SaryoTool\prefix_rule.txt`.
+- **고양이 1.6**: `src/CatBoost.cs` — 「이 사진 저장/모든 사진 저장」을 대신함(merge.py 가 MainForm 생성자 끝에 `CatBoost.Attach(Form)`, `SaveRun` 맨 앞에 `CatBoost.SaveRun(Form, List<Photo>)` 를 끼움).
+  MainForm 은 PhEngine.dll 에 없어서 CatBoost 는 리플렉션으로 필드(btnSaveAll·lblStatus·prog·busy·tip·trkBw)와 메서드(Opt·SetEnabled·UpdateItem·Btn·SaveSettings)를 씀 — 이름을 바꾸면 안 됨.
+  저장은 `Pipeline.SaveOne(Photo, Options)` 를 사진마다 여러 스레드로. 건너뛰기 판단은 SaveOne 과 같은 이름 규칙(_보정컬러|_보정흑백\\이름[_쪽].형식).
+  판 올리기: merge.py 의 바이트·`.ver`·Version·문자열(1.4→1.6), make.sh 의 graft sed.
 - **고양이**: 시작점은 `SafeMain` (오류 나면 창과 `사진뷰어보정프로그램_오류.txt`). 생성자에서 CreateGraphics 금지.
   mono 에서 ScrollableControl/AutoScroll 이 죽어서 작은 그림 줄은 직접 스크롤.
 - **양**: 원본 2.1 을 그대로 두고 `vis.py` 로 필요한 멤버만 public 으로 바꾼 뒤 `SheepBoost.cs` 를 붙임.
