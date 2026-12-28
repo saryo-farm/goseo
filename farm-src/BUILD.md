@@ -4,17 +4,17 @@
 내려받기 페이지는 `../farm/` (https://saryo-farm.github.io/goseo/farm/) 입니다.
 쓰는 사람은 이 폴더를 볼 필요가 없습니다.
 
-## 현재 판 (2026-12-23)
+## 현재 판 (2026-12-29)
 
 | 동물 | 프로그램 | 판 | 재료 폴더 | 만드는 방법 |
 |---|---|---|---|---|
 | 토끼 | 용량 맞춤 변환 프로그램 | 1.9.3 | `tmp/rab` | C# 화면 + 옛 엔진 IL 합치기 |
 | 강아지 | 사료 파일 정리 프로그램 | 1.3.1 | `tmp/sy` | 원본 IL에 패치 + C# 도우미 |
 | 고양이 | 사진 뷰어 & 보정 프로그램 | 1.5.2 | `tmp/ph` | C# 화면 + 옛 엔진 IL 합치기 |
-| 양 | PDF JPG 변환 프로그램 | 2.1 | (없음) | 고친 적 없음. 고칠 땐 exe 를 monodis 해서 시작 |
+| 양 | PDF JPG 변환 프로그램 | 2.2 | `tmp/sh` | 원본 2.1 IL + C# 도우미(SheepBoost) 연결 |
 | 망아지 | 라벨 인쇄 프로그램 | 1.6 | `tmp/l15` | IL(final2.il)을 직접 고침 |
 | — | 설치 첫 화면 (헛간 문) | 1.0 | `tmp/intro` | C# 단독 |
-| — | 설치 파일 | 1.0.13 | `tmp/nsis` | NSIS |
+| — | 설치 파일 | 1.0.14 | `tmp/nsis` | NSIS |
 
 지금 내보낸 exe 들은 `tmp/cmp/da24974f/우리들의 동물농장/` 에 있습니다 (사용법 txt 포함).
 사진 뷰어 exe 의 파일 버전 정보는 1.5.0.0 으로 남아 있지만 화면에는 1.5.2 로 나옵니다.
@@ -36,6 +36,7 @@ bash /tmp/rab/build/make.sh   && python3 /tmp/ph/build/pefix.py /tmp/rab/build/�
 bash /tmp/sy/b/make.sh        # → /tmp/sy/b/사료파일정리프로그램.exe
 bash /tmp/ph/build/make.sh    # → /tmp/ph/build/사진뷰어보정프로그램.exe
 bash /tmp/l15/make.sh         # → /tmp/l15/라벨인쇄프로그램.exe
+bash /tmp/sh/b/make.sh        # → /tmp/sh/b/PDF_JPG변환프로그램.exe
 bash /tmp/intro/make.sh       # → /tmp/intro/farmintro.exe (→ /tmp/nsis/intro/ 로 복사)
 # 고친 exe 를 /tmp/cmp/da24974f/우리들의 동물농장/ 에 넣고 사용법 txt 도 고친 뒤
 bash /tmp/nsis/make.sh        # farm.nsi 의 1.0.xx 를 먼저 올릴 것 → /tmp/nsis/우리들의 동물농장 설치.exe
@@ -48,6 +49,7 @@ bash /tmp/nsis/make.sh        # farm.nsi 의 1.0.xx 를 먼저 올릴 것 → /t
 - 강아지: `b/patch.py` (Version 상수, 어셈블리 특성, 화면 문자열 "1.x"), `b/graft.py`.
 - 고양이: `ph/build/make.sh` 가 graft.py 를 토끼 것에서 sed 로 만듦 — 거기 숫자 바꾸기. `src/Viewer.cs` 의 판 문자열.
 - 라벨: `final2.il` 안의 문자열·`.ver`, `graft.py`.
+- 양: `b/patch.py` 의 VER_OLD/VER_NEW 와 어셈블리 버전 바이트, `b/graft.py`, `SheepBoost.cs` 의 보고서 제목.
 - 판마다 사용법 txt 맨 위 제목과 「○○에서 바뀐 점」 항목을 고칠 것.
 
 ## 원본 소스 없이 고치는 방법 (IL 왕복)
@@ -89,6 +91,13 @@ Wine 은 이 환경에서 망가져 있어 설치 파일 실행 시험은 못 �
   설정 `%APPDATA%\SaryoTool\prefix_rule.txt`.
 - **고양이**: 시작점은 `SafeMain` (오류 나면 창과 `사진뷰어보정프로그램_오류.txt`). 생성자에서 CreateGraphics 금지.
   mono 에서 ScrollableControl/AutoScroll 이 죽어서 작은 그림 줄은 직접 스크롤.
+- **양**: 원본 2.1 을 그대로 두고 `vis.py` 로 필요한 멤버만 public 으로 바꾼 뒤 `SheepBoost.cs` 를 붙임.
+  연결 지점(patch.py): MainForm 생성자 끝 `Attach`, `MainForm.Run()` 맨 앞에서 `SheepBoost.Run` 으로 넘김(원래 일괄 변환은 안 씀),
+  PageView.OnPaint 의 ret 앞 `PaintOverlay`, OnMouseDown/DoubleClick 맨 앞 `OverlayDown/OverlayDouble`(true 면 원래 동작 생략), OnMouseMove 맨 앞 `OverlayMove`.
+  PageView 의 마우스·그리기 override 는 base 를 부르지 않아 이벤트가 안 옴 → 그래서 IL 에 직접 끼움.
+  일괄 변환은 PDF 단위로 여러 스레드(코어·남은 메모리 기준 최대 4), 쪽마다 `Extractor.DoPage` — 쪽 단위로 중지 가능.
+  설정 `%APPDATA%\PdfJpgTool\boost.txt` (skipdone), 오류 기록 `boost_error.txt`.
+  시험: `/tmp/sh/h/H.cs` 같은 하네스로 MainForm 을 띄우고 AddPaths(리플렉션) → btnRun.PerformClick().
 - **라벨**: 인쇄는 프린터 PHYSICALOFFSET 을 빼서 위치 보정(PrintFix), 글자는 잉크 경계 상자로 가운데 맞춤(InkCenter).
   LS-3181 부전지: 위 12mm, 양옆 15.5mm, 53×10mm, 세로 간격 10mm (폼텍 공식 규격).
 - **설치 첫 화면**: 종료 코드 0=풀어 주기(설치 계속), 2=그만, 그 밖=오류 → 설치 파일은 원래 환영 화면으로 넘어감.
