@@ -62,6 +62,8 @@
   .animal b { display: block; font-size: 16.5px; line-height: 1.35; }
   .animal .v { font-style: normal; display: inline-block; font-size: 12.5px; color: var(--sub); background: #f6ede4; border-radius: 10px; padding: 0 8px; margin: 4px 0 6px; }
   .animal span { display: block; font-size: 14px; color: var(--sub); line-height: 1.5; }
+  .animal .guide { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--red-d); text-decoration: none; border-bottom: 1.5px solid #f0b7ad; }
+  .animal .guide:hover { color: var(--red); }
   ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
   ol.steps li { counter-increment: s; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 60px; margin-bottom: 10px; position: relative; }
   ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 30px; height: 30px; border-radius: 50%;
@@ -100,15 +102,15 @@
     <h2>농장 친구들</h2>
     <div class="animals">
       <div class="animal"><div class="pic" style="background:#f6dfe2"><img src="img/rabbit.png" alt="토끼"></div><b>용량 맞춤 변환</b><i class="v">토끼 · v2.0</i>
-        <span>전자사료관에 올릴 사진·PDF를 정한 용량 아래로 줄여요</span></div>
+        <span>전자사료관에 올릴 사진·PDF를 정한 용량 아래로 줄여요</span><a class="guide" href="guide/rabbit.txt">사용법 보기</a></div>
       <div class="animal"><div class="pic" style="background:#dcefdf"><img src="img/dog.png" alt="강아지"></div><b>사료 파일 정리</b><i class="v">강아지 · v1.4</i>
-        <span>사료 이미지 파일 이름을 바꾸고 번호별 폴더로 나눠 담아요</span></div>
+        <span>사료 이미지 파일 이름을 바꾸고 번호별 폴더로 나눠 담아요</span><a class="guide" href="guide/dog.txt">사용법 보기</a></div>
       <div class="animal"><div class="pic" style="background:#e7e0f6"><img src="img/cat.png" alt="고양이"></div><b>사진 뷰어 &amp; 보정</b><i class="v">고양이 · v1.7</i>
-        <span>사진을 크게 넘겨 보고, 원근 펴기·쪽 나누기·밝기 보정을 해요(중지·이어서 하기)</span></div>
+        <span>사진을 크게 넘겨 보고, 원근 펴기·쪽 나누기·밝기 보정을 해요(중지·이어서 하기)</span><a class="guide" href="guide/cat.txt">사용법 보기</a></div>
       <div class="animal"><div class="pic" style="background:#f8ecc8"><img src="img/sheep.png" alt="양"></div><b>PDF JPG 변환</b><i class="v">양 · v2.3</i>
-        <span>스캔 PDF를 JPG로 꺼내고(중지·이어서 하기), 돌리기·자르기·합치기·나누기를 해요</span></div>
+        <span>스캔 PDF를 JPG로 꺼내고(중지·이어서 하기), 돌리기·자르기·합치기·나누기를 해요</span><a class="guide" href="guide/sheep.txt">사용법 보기</a></div>
       <div class="animal"><div class="pic" style="background:#dbf1e6"><img src="img/foal.png" alt="망아지"></div><b>라벨 인쇄</b><i class="v">망아지 · v1.7</i>
-        <span>부전지·주소록 라벨을 시판 라벨지 칸에 맞춰 인쇄해요</span></div>
+        <span>부전지·주소록 라벨을 시판 라벨지 칸에 맞춰 인쇄해요</span><a class="guide" href="guide/foal.txt">사용법 보기</a></div>
     </div>
 
     <h2>설치하는 방법</h2>
@@ -130,7 +132,7 @@
     <p>프로그램 창 맨 위 오른쪽의 <span class="kbd">모양</span> 단추에서 <b>귀여운</b>(동물 그림)과 <b>차분한</b>(무늬 없는 아이콘, 남색·회색) 중에 고를 수 있어요. 기능은 똑같고, 다섯 프로그램이 함께 바뀌며 다시 켤 때 적용됩니다.</p>
 
     <h2>쓸 수 있는 컴퓨터</h2>
-    <p>윈도우 10, 윈도우 11. 따로 깔아야 할 것은 없어요. 프로그램마다 자세한 사용법은 설치한 폴더 안의 「사용법」 폴더에 들어 있어요.</p>
+    <p>윈도우 10, 윈도우 11. 따로 깔아야 할 것은 없어요. 프로그램마다 자세한 사용법은 위 동물 카드의 「사용법 보기」나 설치한 폴더 안의 「사용법」 폴더에 들어 있어요. 전체 설명은 <a href="https://github.com/saryo-farm/goseo/tree/main/farm">GitHub</a>에도 있습니다.</p>
   </main>
 
   <footer>2026년 12월 31일판 · 만든이 BYC</footer>
