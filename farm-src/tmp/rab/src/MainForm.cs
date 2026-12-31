@@ -59,7 +59,7 @@ namespace SizeFitResizer
     public sealed class MainForm : Form
     {
         const string AppTitle = "용량 맞춤 변환 프로그램";
-        const string AppVersion = "1.9.3";
+        const string AppVersion = "2.0";
         const string OutPrefix = "_리사이즈_";
 
         readonly List<Item> items = new List<Item>();

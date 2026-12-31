@@ -12,13 +12,13 @@ SetFont "맑은 고딕" 9
 ShowInstDetails show
 ShowUninstDetails show
 
-VIProductVersion "1.0.15.0"
+VIProductVersion "1.0.16.0"
 VIAddVersionKey /LANG=1042 "ProductName" "우리들의 동물농장"
 VIAddVersionKey /LANG=1042 "FileDescription" "우리들의 동물농장 설치"
 VIAddVersionKey /LANG=1042 "CompanyName" "BYC"
 VIAddVersionKey /LANG=1042 "LegalCopyright" "만든이 BYC"
-VIAddVersionKey /LANG=1042 "FileVersion" "1.0.15"
-VIAddVersionKey /LANG=1042 "ProductVersion" "1.0.15"
+VIAddVersionKey /LANG=1042 "FileVersion" "1.0.16"
+VIAddVersionKey /LANG=1042 "ProductVersion" "1.0.16"
 
 !define MUI_ICON "payload\farm.ico"
 !define MUI_UNICON "payload\farm.ico"
@@ -173,7 +173,7 @@ Section "동물농장" SecMain
   WriteRegStr HKCU "Software\BYC\우리들의 동물농장" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "DisplayName" "우리들의 동물농장"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "DisplayIcon" "$INSTDIR\farm.ico"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "DisplayVersion" "1.0.15"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "DisplayVersion" "1.0.16"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "Publisher" "BYC"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "UninstallString" '"$INSTDIR\동물농장 지우기.exe"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BYC_Farm" "NoModify" 1

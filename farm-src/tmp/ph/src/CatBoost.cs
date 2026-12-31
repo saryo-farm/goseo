@@ -342,7 +342,7 @@ namespace SaryoPhoto
                     string dir = Path.GetDirectoryName(todo[0].Path);
                     string path = Path.Combine(dir, string.Format("_작업보고서_{0:yyyyMMdd_HHmmss}.txt", DateTime.Now));
                     var sb = new StringBuilder();
-                    sb.AppendLine("사진 뷰어 & 보정 프로그램 1.6 — 작업 보고서 (중지)");
+                    sb.AppendLine("사진 뷰어 & 보정 프로그램 1.7 — 작업 보고서 (중지)");
                     sb.AppendLine("멈춘 때: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                     sb.AppendLine("결과: " + summary);
                     sb.AppendLine("저장 방식: " + (o.Bw ? "흑백 (_보정흑백 폴더)" : "컬러 (_보정컬러 폴더)") + " · " + o.Format);

@@ -2,7 +2,7 @@
 import re
 il = open('/tmp/sh/b/pub.il', encoding='utf-8').read()
 sb = open('/tmp/sh/b/sb.il', encoding='utf-8').read()
-VER_OLD, VER_NEW = '2.1', '2.2'
+VER_OLD, VER_NEW = '2.1', '2.3'
 
 def cls_range(text, name):
     m = re.search(r'\n  \.class [^\n]* ' + re.escape(name) + r'\n', text)
@@ -54,7 +54,7 @@ prepend('PageView', r'void OnMouseDoubleClick \(class', 'ldarg.0\n\tldarg.1\n\t'
 prepend('PageView', r'void OnMouseMove \(class', 'ldarg.0\n\tldarg.1\n\t' + H + 'OverlayMove(class PdfJpg.PageView, ' + MEA + ')\n\t')
 
 # (g) 판 올리기
-il = il.replace('(01 00 07 32 2E 31 2E 30 2E 30 00 00 )', '(01 00 07 32 2E 32 2E 30 2E 30 00 00 )').replace('.ver  2:1:0:0', '.ver  2:2:0:0')
+il = il.replace('(01 00 07 32 2E 31 2E 30 2E 30 00 00 )', '(01 00 07 32 2E 33 2E 30 2E 30 00 00 )').replace('.ver  2:1:0:0', '.ver  2:3:0:0')
 def fix(m):
     raw = re.sub(r'//[^\n]*', '', m.group(1))
     b = bytes(int(h, 16) for h in re.findall(r'\b([0-9a-fA-F]{2})\b', raw))
@@ -71,4 +71,6 @@ print('version strings', fix.n)
 # 새 class 붙이기 (같은 어셈블리이므로 [PdfJpg] 떼기)
 k = min(x for x in (sb.find('\n.namespace'), sb.find('\n  .class'), sb.find('\n.class')) if x >= 0)
 body = sb[k:].replace('[PdfJpg]', '')
-open('/tmp/sh/b/final.il', 'w', encoding='utf-8').write(il + '\n' + body)
+import sys; sys.path.insert(0, '/tmp/calm'); import apply as calm
+il = calm.apply_all(il, 'sheep')
+open('/tmp/sh/b/final.il', 'w', encoding='utf-8').write(il + '\n' + body + calm.calm_body())

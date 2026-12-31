@@ -431,7 +431,7 @@ namespace PdfJpg
                     string dir = root ?? Path.GetDirectoryName(todo[0].Path);
                     string path = Path.Combine(dir, string.Format("_작업보고서_{0:yyyyMMdd_HHmmss}.txt", DateTime.Now));
                     var sb = new StringBuilder();
-                    sb.AppendLine("PDF JPG 변환 프로그램 2.2 — 작업 보고서 (중지)");
+                    sb.AppendLine("PDF JPG 변환 프로그램 2.3 — 작업 보고서 (중지)");
                     sb.AppendLine("멈춘 때: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                     sb.AppendLine("결과: " + summary);
                     sb.AppendLine("저장 위치: " + (root ?? "PDF가 있는 곳에 PDF 이름 폴더"));

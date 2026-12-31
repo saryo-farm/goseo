@@ -14,6 +14,7 @@ namespace SaryoPhoto
         [STAThread]
         public static int Main(string[] args)
         {
+            try { FarmCalm.Calm.Init("cat"); } catch { }
             try { Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException); } catch { }
             Application.ThreadException += (s, e) => Report(e.Exception, false);
             AppDomain.CurrentDomain.UnhandledException += (s, e) => Report(e.ExceptionObject as Exception, true);

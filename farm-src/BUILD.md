@@ -4,17 +4,17 @@
 내려받기 페이지는 `../farm/` (https://saryo-farm.github.io/goseo/farm/) 입니다.
 쓰는 사람은 이 폴더를 볼 필요가 없습니다.
 
-## 현재 판 (2026-12-29 오전 1시)
+## 현재 판 (2026-12-31)
 
 | 동물 | 프로그램 | 판 | 재료 폴더 | 만드는 방법 |
 |---|---|---|---|---|
-| 토끼 | 용량 맞춤 변환 프로그램 | 1.9.3 | `tmp/rab` | C# 화면 + 옛 엔진 IL 합치기 |
-| 강아지 | 사료 파일 정리 프로그램 | 1.3.1 | `tmp/sy` | 원본 IL에 패치 + C# 도우미 |
-| 고양이 | 사진 뷰어 & 보정 프로그램 | 1.6 | `tmp/ph` | C# 화면 + 옛 엔진 IL 합치기 (+CatBoost) |
-| 양 | PDF JPG 변환 프로그램 | 2.2 | `tmp/sh` | 원본 2.1 IL + C# 도우미(SheepBoost) 연결 |
-| 망아지 | 라벨 인쇄 프로그램 | 1.6 | `tmp/l15` | IL(final2.il)을 직접 고침 |
+| 토끼 | 용량 맞춤 변환 프로그램 | 2.0 | `tmp/rab` | C# 화면 + 옛 엔진 IL 합치기 |
+| 강아지 | 사료 파일 정리 프로그램 | 1.4 | `tmp/sy` | 원본 IL에 패치 + C# 도우미 |
+| 고양이 | 사진 뷰어 & 보정 프로그램 | 1.7 | `tmp/ph` | C# 화면 + 옛 엔진 IL 합치기 (+CatBoost) |
+| 양 | PDF JPG 변환 프로그램 | 2.3 | `tmp/sh` | 원본 2.1 IL + C# 도우미(SheepBoost) 연결 |
+| 망아지 | 라벨 인쇄 프로그램 | 1.7 | `tmp/l15` | IL(final2.il)을 직접 고침 |
 | — | 설치 첫 화면 (헛간 문) | 1.0 | `tmp/intro` | C# 단독 |
-| — | 설치 파일 | 1.0.15 | `tmp/nsis` | NSIS |
+| — | 설치 파일 | 1.0.16 | `tmp/nsis` | NSIS |
 
 지금 내보낸 exe 들은 `tmp/cmp/da24974f/우리들의 동물농장/` 에 있습니다 (사용법 txt 포함).
 사진 뷰어 1.6 부터는 파일 버전 정보도 1.6.0.0 으로 맞춤.
@@ -35,7 +35,7 @@ dotnet 8 SDK: 검사 도구(tmp/srm) — NuGet 이 막혀 있으면 csc 로 직�
 bash /tmp/rab/build/make.sh   && python3 /tmp/ph/build/pefix.py /tmp/rab/build/용량맞춤변환프로그램.exe
 bash /tmp/sy/b/make.sh        # → /tmp/sy/b/사료파일정리프로그램.exe
 bash /tmp/ph/build/make.sh    # → /tmp/ph/build/사진뷰어보정프로그램.exe
-bash /tmp/l15/make.sh         # → /tmp/l15/라벨인쇄프로그램.exe
+bash /tmp/l15/make.sh         # → /tmp/l15/라벨인쇄프로그램.exe (final2.il + calm_patch.py → final3.il)
 bash /tmp/sh/b/make.sh        # → /tmp/sh/b/PDF_JPG변환프로그램.exe
 bash /tmp/intro/make.sh       # → /tmp/intro/farmintro.exe (→ /tmp/nsis/intro/ 로 복사)
 # 고친 exe 를 /tmp/cmp/da24974f/우리들의 동물농장/ 에 넣고 사용법 txt 도 고친 뒤
@@ -51,6 +51,20 @@ bash /tmp/nsis/make.sh        # farm.nsi 의 1.0.xx 를 먼저 올릴 것 → /t
 - 라벨: `final2.il` 안의 문자열·`.ver`, `graft.py`.
 - 양: `b/patch.py` 의 VER_OLD/VER_NEW 와 어셈블리 버전 바이트, `b/graft.py`, `SheepBoost.cs` 의 보고서 제목.
 - 판마다 사용법 txt 맨 위 제목과 「○○에서 바뀐 점」 항목을 고칠 것.
+
+## 모양 고르기 (귀여운 · 차분한) — 2026-12-31
+
+- 공통 코드 `tmp/calm/src/FarmCalm.cs` (namespace FarmCalm). 리플렉션만 써서 다섯 프로그램 모두에 같은 소스를 붙임.
+  설정: `%APPDATA%\우리들의 동물농장\look.txt` (calm / cute), 다섯 프로그램 공유. 오류 기록 `look_error.txt`.
+- 연결 (`tmp/calm/apply.py`, 각 빌드 스크립트가 import):
+  - `add_init`: 진입점 맨 앞 `Calm.Init("<동물>")` (고양이는 SafeMain.cs 에 직접).
+  - `patch_th_resource`: `Themed.Th.Resource(name)` 맨 앞 — 차분한 모양이면 `badge.png` 대신 아이콘. HeaderPanel 로 가는 것은 `badge.png|head`(남색 네모), 나머지는 큰 회색 동그라미.
+  - `patch_th_setters` / `patch_outside_th_sets`: 프로그램이 `Th.Init(...)` 이나 직접 `stsfld Th::Point` 등으로 색을 정한 직후 `Calm.Reapply()`.
+  - 토끼는 색 표가 `SizeFitResizer.Theme`(initonly 를 merge.py 에서 뗌), 그림은 `Theme.get_Mascot` 앞 `RabbitBig()`, 머리띠는 `RabbitHead()`.
+- 창이 뜬 뒤(Application.Idle) 머리띠(HeaderPanel 또는 토끼 Header)에 `LookToggle` 을 붙이고, 차분한 모양이면 코드에 직접 적힌 바탕색도 `CalmOf`(색상 213°, 채도 낮춤)로 바꿈.
+- 바꾸면 다시 켤 때 적용(`Application.Restart` 선택). 실행 중에 색을 바꾸지 않는 것은 일부러 — 만들 때 정해진 색이 섞여 반쯤 바뀌는 것을 피하려고.
+- 시안: `tmp/calm/calm.py` (스크린샷 → 차분한 시안), 화면 시험 `tmp/calm/shot.sh <exe> <이름> cute|calm`.
+- 판 올리기 때 토끼는 버전 글자 길이가 같아야 함(.rsrc 문자열 바꾸기): 1.9.3 → 2.0 으로 올린 까닭.
 
 ## 원본 소스 없이 고치는 방법 (IL 왕복)
 

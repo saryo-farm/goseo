@@ -12,12 +12,12 @@ def walk(off):
         else:
             rva,=struct.unpack_from('<I',rsrc,ptr); struct.pack_into('<I',rsrc,ptr,rva+delta)
 walk(0)
-for a,b in [('1.2.0.0','1.3.1.0')]:
+for a,b in [('1.2.0.0','1.4.0.0')]:
     rsrc[:]=rsrc.replace(a.encode('utf-16le'),b.encode('utf-16le'))
 i=rsrc.find(struct.pack('<I',0xFEEF04BD))
 if i>=0:
     for o in (8,16):
-        if struct.unpack_from('<I',rsrc,i+o)[0]==(1<<16|2): struct.pack_into('<I',rsrc,i+o,(1<<16|3)); struct.pack_into('<I',rsrc,i+o+4,(1<<16))
+        if struct.unpack_from('<I',rsrc,i+o)[0]==(1<<16|2): struct.pack_into('<I',rsrc,i+o,(1<<16|4)); struct.pack_into('<I',rsrc,i+o+4,0)
 data=bytearray(open('/tmp/sy/b/new.exe','rb').read())
 hdr_old=new.OPTIONAL_HEADER.SizeOfHeaders; pe_off=new.DOS_HEADER.e_lfanew; oh=pe_off+24
 sec_tab=oh+new.FILE_HEADER.SizeOfOptionalHeader
